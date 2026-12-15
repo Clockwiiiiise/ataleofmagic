@@ -5,18 +5,18 @@
    - logo.png   左上角完整显示
    ══════════════════════════════════════════ */
 :root {
-  --bg: #f2e7cf;
-  --bg-soft: #f9f1de;
-  --card: rgba(255, 251, 241, 0.82);
-  --card-border: rgba(139, 106, 56, 0.28);
-  --text: #3b2a16;
-  --text-dim: #8a6f4d;
-  --accent: #a56d2a;
-  --accent-2: #8b5a2b;
-  --gold: #b8952e;
+  --bg: #eef0f8;
+  --bg-soft: #f6f7fc;
+  --card: rgba(252, 252, 255, 0.86);
+  --card-border: rgba(74, 74, 150, 0.24);
+  --text: #2b2b4d;
+  --text-dim: #6f7099;
+  --accent: #4b4ba5;
+  --accent-2: #3f3f8c;
+  --gold: #c0a75c;
   --danger: #b3402e;
   --radius: 16px;
-  --shadow: 0 8px 32px rgba(90, 60, 20, 0.18);
+  --shadow: 0 8px 32px rgba(50, 50, 110, 0.16);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -41,7 +41,7 @@ body {
 }
 .bg-photo-overlay {
   position: absolute; inset: 0;
-  background: rgba(252, 246, 230, 0.22);  /* 轻轻罩一层，保证正文可读 */
+  background: rgba(240, 242, 252, 0.18);  /* 轻轻罩一层，保证正文可读 */
 }
 /* 隐藏旧的深色光斑（与羊皮纸风格冲突） */
 .blob { display: none; }
@@ -49,12 +49,12 @@ body {
 .stars {
   position: absolute; inset: 0;
   background-image:
-    radial-gradient(1px 1px at 20% 30%, rgba(120, 85, 40, .25) 50%, transparent 51%),
-    radial-gradient(1px 1px at 60% 15%, rgba(120, 85, 40, .2) 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 80% 40%, rgba(120, 85, 40, .22) 50%, transparent 51%),
-    radial-gradient(1px 1px at 40% 70%, rgba(120, 85, 40, .18) 50%, transparent 51%),
-    radial-gradient(1px 1px at 90% 80%, rgba(120, 85, 40, .2) 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 10% 85%, rgba(120, 85, 40, .18) 50%, transparent 51%);
+    radial-gradient(1px 1px at 20% 30%, rgba(70, 70, 140, .25) 50%, transparent 51%),
+    radial-gradient(1px 1px at 60% 15%, rgba(70, 70, 140, .2) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 80% 40%, rgba(70, 70, 140, .22) 50%, transparent 51%),
+    radial-gradient(1px 1px at 40% 70%, rgba(70, 70, 140, .18) 50%, transparent 51%),
+    radial-gradient(1px 1px at 90% 80%, rgba(70, 70, 140, .2) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 10% 85%, rgba(70, 70, 140, .18) 50%, transparent 51%);
   background-size: 680px 680px;
 }
 
@@ -62,20 +62,20 @@ body {
 .site-header {
   position: sticky; top: 0; z-index: 10;
   backdrop-filter: blur(10px);
-  background: rgba(249, 241, 222, 0.88);
-  border-bottom: 2px solid rgba(139, 106, 56, 0.35);
+  background: rgba(246, 247, 253, 0.88);
+  border-bottom: 2px solid rgba(74, 74, 150, 0.3);
 }
 .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; }
 .logo { display: flex; align-items: center; gap: 10px; }
 .logo-mark { font-size: 26px; display: inline-flex; align-items: center; }
 .logo-mark img {
   width: 44px; height: 44px; object-fit: contain; border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(90, 60, 20, 0.25);
+  box-shadow: 0 2px 8px rgba(50, 50, 110, 0.22);
   background: #fff;
 }
 .logo-text {
   font-family: "Songti SC", "STSong", Georgia, serif;
-  font-size: 22px; font-weight: 700; letter-spacing: 2px; color: #4a3319;
+  font-size: 22px; font-weight: 700; letter-spacing: 2px; color: #2f2f66;
 }
 .logo-text small { display: block; font-size: 11px; font-weight: 400; color: var(--text-dim); letter-spacing: 4px; }
 .user-box { display: flex; align-items: center; gap: 8px; }
@@ -83,7 +83,7 @@ body {
   width: 34px; height: 34px; border-radius: 50%;
   display: inline-flex; align-items: center; justify-content: center;
   font-size: 14px; font-weight: 700; color: #fff; flex-shrink: 0;
-  background: linear-gradient(135deg, #a56d2a, #b8952e);
+  background: linear-gradient(135deg, #4b4ba5, #7a7ad0);
   border: 2px solid rgba(255, 255, 255, 0.7);
 }
 #usernameInput {
@@ -91,7 +91,7 @@ body {
   border: 1px solid var(--card-border); background: rgba(255, 255, 255, 0.65);
   color: var(--text); font-size: 13px; outline: none; transition: border-color .2s;
 }
-#usernameInput::placeholder { color: #a08a63; }
+#usernameInput::placeholder { color: #8b8cae; }
 #usernameInput:focus { border-color: var(--accent); }
 .user-hint { font-size: 11px; color: var(--text-dim); }
 @media (max-width: 560px) { .user-hint { display: none; } #usernameInput { width: 110px; } }
@@ -104,18 +104,18 @@ body {
   width: 100%; max-width: 680px;
   height: auto; margin: 0 auto 18px;
   opacity: 1;
-  border: 6px double #b8952e;             /* 金色双线画框 */
+  border: 6px double #c0a75c;             /* 金色双线画框 */
   border-radius: 10px;
-  box-shadow: 0 10px 30px rgba(90, 60, 20, 0.35);
+  box-shadow: 0 10px 30px rgba(50, 50, 110, 0.3);
 }
 .hero-inner { position: relative; z-index: 1; }
 .hero h1 {
   font-family: "Songti SC", "STSong", Georgia, serif;
   font-size: 38px; font-weight: 800; letter-spacing: 6px;
-  color: #5c3d12;
-  text-shadow: 0 1px 0 rgba(255, 250, 235, 0.8), 0 2px 10px rgba(184, 149, 46, 0.35);
+  color: #2f2f72;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 10px rgba(90, 90, 180, 0.3);
 }
-.hero p { margin-top: 12px; color: #6d5a3a; font-size: 15px; }
+.hero p { margin-top: 12px; color: #55568a; font-size: 15px; }
 .hero-wave { display: none; }             /* 隐藏旧的波浪装饰 */
 
 /* ---------- 卡片：米白纸卡 ---------- */
@@ -125,7 +125,7 @@ body {
   box-shadow: var(--shadow);
 }
 .compose-card { margin-top: 24px; }
-.compose-card h2 { font-size: 17px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; color: #4a3319; }
+.compose-card h2 { font-size: 17px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; color: #2f2f66; }
 .icon { font-size: 18px; }
 
 #postTitle, #postContent {
@@ -135,7 +135,7 @@ body {
   font-size: 14px; font-family: inherit; outline: none; resize: vertical;
   transition: border-color .2s;
 }
-#postTitle::placeholder, #postContent::placeholder { color: #a08a63; }
+#postTitle::placeholder, #postContent::placeholder { color: #8b8cae; }
 #postTitle:focus, #postContent:focus { border-color: var(--accent); }
 .compose-footer { display: flex; align-items: center; justify-content: flex-end; }
 .anony-badge { font-size: 12px; color: var(--text-dim); }
@@ -148,16 +148,16 @@ body {
 .btn:active { transform: scale(0.96); }
 .btn-primary {
   color: #fff8ea;
-  background: linear-gradient(135deg, #a56d2a, #7c4a12);
-  box-shadow: 0 4px 16px rgba(140, 100, 40, 0.45);
+  background: linear-gradient(135deg, #4b4ba5, #2f2f72);
+  box-shadow: 0 4px 16px rgba(70, 70, 150, 0.4);
 }
-.btn-primary:hover { box-shadow: 0 6px 22px rgba(140, 100, 40, 0.6); }
+.btn-primary:hover { box-shadow: 0 6px 22px rgba(70, 70, 150, 0.55); }
 .btn-ghost {
   background: transparent; color: var(--accent-2);
-  border: 1px solid rgba(139, 90, 43, 0.45);
+  border: 1px solid rgba(74, 74, 150, 0.4);
   padding: 6px 14px; font-size: 13px;
 }
-.btn-ghost:hover { background: rgba(165, 109, 42, 0.1); }
+.btn-ghost:hover { background: rgba(75, 75, 165, 0.1); }
 
 /* ---------- 帖子 ---------- */
 .post-list { margin-top: 24px; display: flex; flex-direction: column; gap: 16px; }
@@ -169,8 +169,8 @@ body {
 }
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 .post-card:hover { border-color: var(--gold); }
-.post-title { font-size: 18px; font-weight: 700; margin-bottom: 8px; color: #4a3319; }
-.post-content { color: #4a3a22; font-size: 14px; white-space: pre-wrap; word-break: break-word; }
+.post-title { font-size: 18px; font-weight: 700; margin-bottom: 8px; color: #2f2f66; }
+.post-content { color: #33345c; font-size: 14px; white-space: pre-wrap; word-break: break-word; }
 .post-meta {
   margin-top: 14px; display: flex; align-items: center; gap: 12px;
   font-size: 12px; color: var(--text-dim); flex-wrap: wrap;
@@ -178,29 +178,29 @@ body {
 .anony-tag {
   display: inline-flex; align-items: center; gap: 4px;
   padding: 2px 10px; border-radius: 99px; font-size: 11px;
-  background: rgba(165, 109, 42, 0.12); color: #7a5a20;
-  border: 1px solid rgba(139, 106, 56, 0.35);
+  background: rgba(75, 75, 165, 0.12); color: #4b4ba5;
+  border: 1px solid rgba(74, 74, 150, 0.3);
 }
 
 /* ---------- 评论 ---------- */
 .comments { margin-top: 16px; border-top: 1px dashed var(--card-border); padding-top: 14px; display: none; }
 .comments.open { display: block; }
 .comment { display: flex; gap: 10px; padding: 10px 0; }
-.comment + .comment { border-top: 1px solid rgba(139, 106, 56, 0.12); }
+.comment + .comment { border-top: 1px solid rgba(74, 74, 150, 0.12); }
 .comment .avatar { width: 28px; height: 28px; font-size: 12px; }
 .comment-body { flex: 1; min-width: 0; }
-.comment-author { font-size: 13px; font-weight: 600; color: #8b5a2b; }
+.comment-author { font-size: 13px; font-weight: 600; color: #4b4ba5; }
 .comment-time { font-size: 11px; color: var(--text-dim); margin-left: 8px; font-weight: 400; }
-.comment-text { font-size: 13.5px; color: #4a3a22; margin-top: 2px; white-space: pre-wrap; word-break: break-word; }
+.comment-text { font-size: 13.5px; color: #33345c; margin-top: 2px; white-space: pre-wrap; word-break: break-word; }
 .comment-form { display: flex; gap: 10px; margin-top: 12px; }
 .comment-form input[type="text"] {
   flex: 1; padding: 9px 13px; border-radius: 12px;
   border: 1px solid var(--card-border); background: rgba(255, 255, 255, 0.65);
   color: var(--text); font-size: 13px; outline: none; font-family: inherit;
 }
-.comment-form input[type="text"]::placeholder { color: #a08a63; }
+.comment-form input[type="text"]::placeholder { color: #8b8cae; }
 .comment-form input[type="text"]:focus { border-color: var(--accent); }
-.comment-count { color: #8b5a2b; }
+.comment-count { color: #4b4ba5; }
 
 .empty-tip { text-align: center; color: var(--text-dim); padding: 40px 0; }
 
@@ -213,7 +213,7 @@ body {
 /* ---------- Toast ---------- */
 .toast {
   position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
-  background: rgba(255, 251, 241, 0.97); border: 1px solid var(--card-border);
+  background: rgba(252, 252, 255, 0.97); border: 1px solid var(--card-border);
   color: var(--text); padding: 11px 22px; border-radius: 12px;
   font-size: 13px; box-shadow: var(--shadow); z-index: 99;
   animation: rise .25s ease both;
@@ -233,9 +233,9 @@ body {
 .avatar-edit {
   position: absolute; right: -3px; bottom: -3px;
   width: 16px; height: 16px; border-radius: 50%;
-  background: #8b5a2b; color: #fff8ea;
+  background: #4b4ba5; color: #fff;
   font-size: 9px; line-height: 16px; text-align: center;
-  border: 1px solid #fff8ea; opacity: 0;
+  border: 1px solid #fff; opacity: 0;
   transition: opacity .2s;
 }
 .avatar-btn:hover .avatar-edit { opacity: 1; }
@@ -249,7 +249,7 @@ body {
 .preview-item .remove {
   position: absolute; top: 3px; right: 3px; width: 20px; height: 20px;
   border-radius: 50%; border: none; cursor: pointer;
-  background: rgba(60, 40, 15, 0.75); color: #fff8ea; font-size: 12px; line-height: 20px; text-align: center;
+  background: rgba(45, 45, 95, 0.75); color: #fff; font-size: 12px; line-height: 20px; text-align: center;
 }
 .preview-item .remove:hover { background: rgba(179, 64, 46, 0.9); }
 
@@ -261,7 +261,7 @@ body {
   cursor: zoom-in; transition: transform .18s, box-shadow .18s;
   display: block;
 }
-.post-images img:hover { transform: scale(1.015); box-shadow: 0 6px 18px rgba(90,60,20,.28); }
+.post-images img:hover { transform: scale(1.015); box-shadow: 0 6px 18px rgba(50,50,110,.25); }
 
 /* 大图查看 */
 .lightbox {
@@ -273,7 +273,7 @@ body {
 .lightbox[hidden] { display: none; }
 .lightbox img {
   max-width: 92vw; max-height: 88vh; border-radius: 10px;
-  border: 4px solid rgba(184, 149, 46, 0.8);
+  border: 4px solid rgba(192, 167, 92, 0.85);
   box-shadow: 0 20px 60px rgba(0,0,0,.6);
 }
 
