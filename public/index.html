@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>学院论坛 · 羊皮纸上的匿名角落</title>
   <link rel="icon" href="/images/logo.png" />
+  <!-- 自托管字体：霞鹜文楷（中文，分片按需加载）+ Cinzel（英文标题） -->
+  <link rel="stylesheet" href="/fonts/wenkai.css" />
+  <link rel="stylesheet" href="/fonts/cinzel.css" />
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
@@ -29,12 +32,6 @@
         <span class="logo-text">学院论坛<small>A TALE OF MAGIC</small></span>
       </div>
       <div class="user-box">
-        <!-- 点击头像可上传自定义头像 -->
-        <button class="avatar-btn" id="avatarBtn" type="button" title="点击更换头像">
-          <span class="avatar" id="userAvatar">?</span>
-          <span class="avatar-edit">+</span>
-        </button>
-        <input id="avatarInput" type="file" accept="image/*" hidden />
         <input id="usernameInput" type="text" maxlength="24" placeholder="设置你的用户名…" />
         <span class="user-hint">评论时显示</span>
       </div>

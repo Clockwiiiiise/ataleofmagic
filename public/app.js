@@ -1,6 +1,6 @@
 /* ══════════════════════════════════════════
    学院论坛 · 前端逻辑
-   匿名发帖（支持图片）· 用户名评论 · 自定义头像
+   匿名发帖（支持图片）· 用户名评论
    ══════════════════════════════════════════ */
 (function () {
   "use strict";
@@ -16,92 +16,16 @@
     username = genName();
   }
   localStorage.setItem("xueyuan_username", username);
-  let avatarUrl = localStorage.getItem("xueyuan_avatar") || "";
-  let avatarData = localStorage.getItem("xueyuan_avatar_data") || "";
-
   const usernameInput = document.getElementById("usernameInput");
-  const userAvatar = document.getElementById("userAvatar");
-  const avatarBtn = document.getElementById("avatarBtn");
-  const avatarInput = document.getElementById("avatarInput");
   usernameInput.value = username;
-  renderUser();
 
   usernameInput.addEventListener("change", () => {
     const next = usernameInput.value.trim().slice(0, 24);
     username = next || genName();
     usernameInput.value = username;
     localStorage.setItem("xueyuan_username", username);
-    renderUser();
-    toast("用户名已更新 ✅");
-    if (avatarUrl) syncAvatar();  // 头像跟着新名字重新绑定
+    toast("用户名已更新");
   });
-
-  function renderUser() {
-    if (avatarUrl) {
-      userAvatar.textContent = "";
-      userAvatar.style.background = `url("${avatarUrl}") center/cover no-repeat`;
-    } else {
-      userAvatar.textContent = username.charAt(0).toUpperCase();
-      userAvatar.style.background = avatarColor(username);
-      userAvatar.style.backgroundSize = "";
-      userAvatar.style.backgroundPosition = "";
-    }
-  }
-
-  // 根据用户名生成头像渐变色
-  function hashStr(s) {
-    let h = 0;
-    for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
-    return h;
-  }
-  function avatarColor(s) {
-    const h = hashStr(s);
-    const a = h % 360, b = (a + 60 + (h % 80)) % 360;
-    return `linear-gradient(135deg, hsl(${a},55%,52%), hsl(${b},60%,42%))`;
-  }
-
-  // ---------- 头像上传 ----------
-  avatarBtn.addEventListener("click", () => avatarInput.click());
-
-  avatarInput.addEventListener("change", async () => {
-    const file = avatarInput.files && avatarInput.files[0];
-    avatarInput.value = "";
-    if (!file) return;
-    if (!file.type.startsWith("image/")) return toast("请选择图片文件", true);
-    try {
-      const dataUrl = await cropSquare(file, 160, 0.85);
-      const res = await api("/api/avatar", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ author: username, avatar: dataUrl }),
-      });
-      avatarUrl = res.avatar;
-      avatarData = dataUrl;
-      localStorage.setItem("xueyuan_avatar", avatarUrl);
-      localStorage.setItem("xueyuan_avatar_data", avatarData);
-      renderUser();
-      toast("头像已更新");
-      loadPosts();
-    } catch (e) {
-      toast("头像上传失败：" + e.message, true);
-    }
-  });
-
-  async function syncAvatar() {
-    if (!avatarData) return;
-    try {
-      const res = await api("/api/avatar", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ author: username, avatar: avatarData }),
-      });
-      avatarUrl = res.avatar;
-      localStorage.setItem("xueyuan_avatar", avatarUrl);
-      renderUser();
-    } catch (e) {
-      /* 忽略：只影响绑定新用户名后的头像 */
-    }
-  }
 
   // ---------- 图片处理 ----------
   function loadImage(file) {
@@ -122,17 +46,6 @@
     const canvas = document.createElement("canvas");
     canvas.width = w; canvas.height = h;
     canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-    return canvas.toDataURL("image/jpeg", quality);
-  }
-
-  async function cropSquare(file, size = 160, quality = 0.85) {
-    const img = await loadImage(file);
-    const side = Math.min(img.width, img.height);
-    const sx = (img.width - side) / 2;
-    const sy = (img.height - side) / 2;
-    const canvas = document.createElement("canvas");
-    canvas.width = size; canvas.height = size;
-    canvas.getContext("2d").drawImage(img, sx, sy, side, side, 0, 0, size, size);
     return canvas.toDataURL("image/jpeg", quality);
   }
 
@@ -276,14 +189,6 @@
       panel.innerHTML = "";
       (post.comments || []).forEach((c) => {
         const row = el("div", "comment");
-        const av = el("span", "avatar");
-        if (c.avatar) {
-          av.style.backgroundImage = `url("${c.avatar}")`;
-        } else {
-          av.textContent = c.author.charAt(0).toUpperCase();
-          av.style.background = avatarColor(c.author);
-        }
-        row.appendChild(av);
         const body = el("div", "comment-body");
         const line = el("div");
         line.appendChild(el("span", "comment-author", c.author));
