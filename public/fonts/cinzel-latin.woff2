@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found | Chinaready Google Fonts</title>
+  <meta name="description" content="This page was not found on Chinaready Google Fonts (gfonts.launchready.cn).">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#0C1E3E">
+  <link rel="canonical" href="https://gfonts.launchready.cn/404.html">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/vendor/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <style>@font-face{font-family:Inter;src:url("/vendor/fonts/Inter-Variable.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:optional}:root{--cr-primary:#0C1E3E;--cr-brand-blue:#005BAC;--cr-text-primary:#0D1B2A;--cr-text-secondary:#5A6A80;--cr-background:#FFFFFF;--cr-on-dark-primary:#FFFFFF;--cr-on-dark-tertiary:#7F95B8;--cr-font-display:Inter,"PingFang SC","Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--cr-font-sans:Inter,"PingFang SC","Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*,*::before,*::after{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--cr-background);color:var(--cr-text-primary);font-family:var(--cr-font-sans);min-height:100vh;display:flex;flex-direction:column}a{color:inherit;text-decoration:none}html[lang="en"] .lang-zh{display:none !important}html[lang="zh-CN"] .lang-en{display:none !important}.container{max-width:1280px;margin:0 auto;padding:0 32px}.site-header{background:var(--cr-primary);color:var(--cr-on-dark-primary)}.site-header__inner{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 0}.site-header__brand{display:inline-flex;align-items:center;gap:14px}.site-header__brand img{height:28px;width:auto;display:block}.site-header__tag{font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--cr-on-dark-tertiary)}.lang-switch{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--cr-on-dark-tertiary)}.lang-switch button{appearance:none;border:0;background:transparent;padding:0;margin:0;font:inherit;font-weight:600;color:var(--cr-on-dark-tertiary);cursor:pointer}.lang-switch button[aria-pressed="true"]{color:var(--cr-on-dark-primary)}.site-header__right{display:inline-flex;align-items:center;gap:20px}main{flex:1;display:flex;align-items:center;padding:clamp(64px,10vw,120px) 0;background:#F4F6FA}.error{max-width:640px}.error__code{margin:0 0 16px;font-family:var(--cr-font-display);font-size:clamp(64px,12vw,120px);font-weight:800;letter-spacing:-0.04em;line-height:1;color:var(--cr-primary)}.error__title{margin:0 0 16px;font-family:var(--cr-font-display);font-size:clamp(28px,4vw,44px);font-weight:800;letter-spacing:-0.02em;line-height:1.15;color:var(--cr-text-primary)}.error__lead{margin:0 0 32px;font-size:17px;line-height:1.55;color:var(--cr-text-secondary);max-width:42ch}.error__actions{display:flex;flex-wrap:wrap;gap:12px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 24px;border-radius:4px;font-size:16px;font-weight:600;line-height:1.3}.btn--primary{background:var(--cr-brand-blue,#005BAC);color:#fff}.btn--primary:hover{filter:brightness(1.05)}.btn--ghost{background:#fff;color:var(--cr-primary);border:1px solid #D5DDEA}.btn--ghost:hover{border-color:var(--cr-brand-blue,#005BAC)}.site-footer{background:var(--cr-primary);color:var(--cr-on-dark-tertiary);padding:28px 0;font-size:13px}.site-footer a{color:#B7C2D6}.site-footer a:hover{color:#fff}@media (max-width:600px){.container{padding:0 20px}.site-header__tag{display:none}}</style>
+  <script>
+    (function () {
+      var STORAGE_KEY = "gfonts-lang";
+      function prefersChinese() {
+        var list = navigator.languages && navigator.languages.length
+          ? navigator.languages
+          : [navigator.language || "en"];
+        for (var i = 0; i < list.length; i++) {
+          if (String(list[i] || "").toLowerCase().indexOf("zh") === 0) return true;
+        }
+        return false;
+      }
+      function resolve() {
+        try {
+          var q = new URLSearchParams(location.search).get("lang");
+          if (q === "zh" || q === "en") return q;
+          var s = localStorage.getItem(STORAGE_KEY);
+          if (s === "zh" || s === "en") return s;
+        } catch (e) {}
+        return prefersChinese() ? "zh" : "en";
+      }
+      window.__gfontsLang = resolve();
+      document.documentElement.lang = window.__gfontsLang === "zh" ? "zh-CN" : "en";
+    })();
+  </script>
+  <!-- Baidu Tongji analytics -->
+  <script>
+    var _hmt = _hmt || [];
+    (function () {
+      var hm = document.createElement("script");
+      hm.src = "https://hm.baidu.com/hm.js?9b0a0f007baec16550f5b5c97bb085da";
+      var s = document.getElementsByTagName("script")[0];
+      s.parentNode.insertBefore(hm, s);
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-header__brand" href="https://gfonts.launchready.cn/">
+        <img src="/vendor/assets/logo-horizontal-reverse.svg" alt="Chinaready">
+      </a>
+      <div class="site-header__right">
+        <span class="site-header__tag">Chinaready Google Fonts</span>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang-set="zh" aria-pressed="false">中文</button>
+          <span aria-hidden="true">|</span>
+          <button type="button" data-lang-set="en" aria-pressed="true">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="error">
+        <p class="error__code" aria-hidden="true">404</p>
+        <h1 class="error__title lang-en">This page is not in the corpus.</h1>
+        <h1 class="error__title lang-zh">这个页面不在语料里。</h1>
+        <p class="error__lead lang-en">
+          The URL you requested is not part of Chinaready Google Fonts.
+          Check the path, or return home for usage docs and the font inventory.
+        </p>
+        <p class="error__lead lang-zh">
+          你访问的地址不在 Chinaready Google Fonts 站点中。
+          请检查路径，或返回首页查看引用说明与字体清单。
+        </p>
+        <div class="error__actions">
+          <a class="btn btn--primary lang-en" href="https://gfonts.launchready.cn/">Back to home</a>
+          <a class="btn btn--primary lang-zh" href="https://gfonts.launchready.cn/">返回首页</a>
+          <a class="btn btn--ghost lang-en" href="https://gfonts.launchready.cn/manifest.json">Open manifest.json</a>
+          <a class="btn btn--ghost lang-zh" href="https://gfonts.launchready.cn/manifest.json">打开 manifest.json</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span class="lang-en">Operated by <a href="https://chinaready.co/">Chinaready</a> · <span class="mono">gfonts.launchready.cn</span></span>
+      <span class="lang-zh">由 <a href="https://chinaready.co/">Chinaready</a> 运营 · <span class="mono">gfonts.launchready.cn</span></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = "gfonts-lang";
+      function setLang(lang) {
+        var code = lang === "zh" ? "zh" : "en";
+        document.documentElement.lang = code === "zh" ? "zh-CN" : "en";
+        document.title = code === "zh"
+          ? "页面未找到 | Chinaready Google Fonts"
+          : "Page not found | Chinaready Google Fonts";
+        document.querySelectorAll("[data-lang-set]").forEach(function (btn) {
+          btn.setAttribute("aria-pressed", btn.getAttribute("data-lang-set") === code ? "true" : "false");
+        });
+      }
+      setLang(window.__gfontsLang || "en");
+      document.querySelectorAll("[data-lang-set]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var next = btn.getAttribute("data-lang-set");
+          try { localStorage.setItem(STORAGE_KEY, next); } catch (e) {}
+          setLang(next);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+/* Cinzel —— 优雅罗马碑文风（英文标题/Logo 副标题），自托管 */
+@font-face {
+  font-family: "Cinzel";
+  src: url("/fonts/cinzel-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
